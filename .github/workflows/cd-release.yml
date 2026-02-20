@@ -1,0 +1,36 @@
+name: CD Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Validate build
+        run: make ci
+
+      - name: Create source archive
+        run: tar --exclude-vcs -czf boot-template-${{ github.ref_name }}.tar.gz .
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: boot-template-${{ github.ref_name }}.tar.gz

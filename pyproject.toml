@@ -1,0 +1,32 @@
+[project]
+name = "boot-template"
+version = "0.1.0"
+description = "Reusable autonomous project boot template"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "pre-commit==4.2.0",
+  "pytest==8.4.2",
+  "ruff==0.12.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q -ra --strict-config --strict-markers"
+filterwarnings = ["error"]
+testpaths = ["tests"]
+xfail_strict = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
